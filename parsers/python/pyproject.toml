@@ -20,7 +20,7 @@ dev = [
     "pytest",
     "grimp",
     "jsonschema",
-    "ty>=0.0.107",
+    "ty>=1.5",
 ]
 
 [build-system]
