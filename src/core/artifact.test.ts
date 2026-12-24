@@ -1,4 +1,4 @@
-import fc from 'fast-check'
+import * as fc from 'fast-check'
 import { describe, expect, it } from 'vitest'
 import { buildArtifact, parseArtifact, serializeArtifact, STEPS, treeAt } from './artifact.ts'
 import type { GraphFile } from './graphFile.ts'

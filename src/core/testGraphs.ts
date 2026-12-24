@@ -1,5 +1,5 @@
 // Small graphs and trees for tests. Not part of the core's interface.
-import fc from 'fast-check'
+import * as fc from 'fast-check'
 import { compareCodepoints, type GraphFile } from './graphFile.ts'
 import type { Tree } from './tree.ts'
 
