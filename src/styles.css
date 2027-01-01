@@ -16,10 +16,20 @@
   box-sizing: border-box;
 }
 
+/* Keeps a focused element from scrolling into view behind the sticky .balance footer. */
+html {
+  scroll-padding-bottom: calc(100px + env(safe-area-inset-bottom));
+}
+
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .visually-hidden {
@@ -42,7 +52,7 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 10px 16px;
+  padding: max(10px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 10px max(16px, env(safe-area-inset-left));
   background: var(--panel);
   border-bottom: 1px solid var(--line);
 }
@@ -79,7 +89,7 @@ select {
 
 .main {
   flex: 1;
-  padding: 8px 16px 0;
+  padding: 8px max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));
   min-width: 0;
 }
 
@@ -164,6 +174,14 @@ select {
 .block[aria-pressed='true'] {
   outline: 2px solid #fff;
   outline-offset: -3px;
+  z-index: 1;
+}
+
+/* Inside the block, since .icicle clips. White with a dark ring inside shows on every block colour. */
+.block:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 5px var(--bg);
   z-index: 1;
 }
 
@@ -291,10 +309,19 @@ select {
   color: var(--accent);
 }
 
+.home {
+  color: var(--dim);
+  font-size: 0.85em;
+}
+
+.home a {
+  color: inherit;
+}
+
 .balance {
   position: sticky;
   bottom: 0;
-  padding: 10px 16px 14px;
+  padding: 10px max(16px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
   background: var(--panel);
   border-top: 1px solid var(--line);
 }

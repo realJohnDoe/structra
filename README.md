@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/banner.jpg" alt="Structra" width="100%">
+  <img src="public/banner.jpg" alt="Structra" width="100%">
 </p>
 
 # Structra

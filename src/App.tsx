@@ -319,6 +319,9 @@ export default function App() {
             )}
           </>
         )}
+        <p className="home">
+          <a href="https://realjohndoe.github.io/">by Johannes Döllinger</a> · <a href="https://github.com/realJohnDoe/structra">Source</a>
+        </p>
       </main>
       <footer className="balance">
         <label className="balance-label" htmlFor="lambda">
