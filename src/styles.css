@@ -93,6 +93,10 @@ strong {
   margin-left: auto;
 }
 
+.phone-only {
+  display: none;
+}
+
 @media (max-width: 700px) {
   .header {
     gap: 8px;
@@ -107,8 +111,13 @@ strong {
     height: 24px;
   }
 
-  .tagline {
+  .tagline,
+  .wide-only {
     display: none;
+  }
+
+  .phone-only {
+    display: inline;
   }
 
   .repo-menu {
@@ -123,9 +132,9 @@ input {
   color: inherit;
 }
 
-/* Controls: the repo menu and the notice's button. */
+/* Controls: the repo menu and the buttons around it. */
 select,
-.notice button {
+.control {
   height: var(--control-height);
   padding: 0 var(--control-pad);
   background-color: var(--raised);
@@ -135,8 +144,85 @@ select,
 }
 
 select:hover,
-.notice button:hover {
+.control:hover {
   border-color: var(--muted);
+}
+
+.control.primary {
+  background-color: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+.own-button {
+  flex: none;
+  white-space: nowrap;
+}
+
+.own-repo {
+  width: min(560px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text);
+}
+
+.own-repo::backdrop {
+  background: #13171dcc;
+}
+
+.own-repo h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.own-repo p {
+  margin: 12px 0 0;
+  color: var(--text-2);
+}
+
+.own-repo code {
+  font-family: var(--font-code);
+}
+
+/* A flag such as -rust stays on one line. */
+.own-repo p code {
+  white-space: nowrap;
+}
+
+.own-repo pre {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-size: var(--small-size);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.own-repo .copy {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+  color: var(--text-2);
+  font-size: var(--small-size);
+}
+
+.own-repo form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.own-repo a {
+  margin-left: auto;
+  padding: 12px 0;
+  color: var(--text-2);
 }
 
 select {
