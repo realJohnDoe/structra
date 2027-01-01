@@ -275,6 +275,24 @@ export function colourOf(item: Item, colours: Map<string, string>): string {
   return colours.get(keyOf(item.owner)) ?? ROOT_COLOUR
 }
 
+/** sRGB channels, 0 to 1, of the `#rrggbb` and `hsl(h s% l%)` colours blocks are painted in. */
+function channels(colour: string): number[] {
+  if (colour.startsWith('#')) return [1, 3, 5].map((i) => parseInt(colour.slice(i, i + 2), 16) / 255)
+  const [h, s, l] = colour.match(/[\d.]+/g)!.map(Number)
+  const a = (s / 100) * Math.min(l / 100, 1 - l / 100)
+  return [0, 8, 4].map((n) => {
+    const k = (n + h / 30) % 12
+    return l / 100 - a * Math.max(-1, Math.min(k - 3, 9 - k, 1))
+  })
+}
+
+/** The text colour on a solid block: black or white, whichever contrasts more (WCAG). */
+export function inkOn(colour: string): '#000' | '#fff' {
+  const [r, g, b] = channels(colour).map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4))
+  const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b
+  return (luminance + 0.05) / 0.05 >= 1.05 / (luminance + 0.05) ? '#000' : '#fff'
+}
+
 /** The path of groups from the root to the group with dendrogram id `id`, or null if the tree has no such group. */
 export function pathTo(root: OptimalGroup, id: number): OptimalGroup[] | null {
   if (root.id === id) return [root]

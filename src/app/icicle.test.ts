@@ -11,6 +11,7 @@ import { isGroup, type OptimalGroup } from '../core/tree.ts'
 import { folderCounts } from './folders.ts'
 import {
   colourTree,
+  inkOn,
   keyOf,
   labelOf,
   layoutView,
@@ -145,5 +146,13 @@ describe('icicle layout', () => {
     const keys = blocksOf(layoutView(root, null, null, 400, ctx)).map((b) => b.item.key)
     expect(new Set(keys).size).toBe(keys.length)
     expect(keys[0]).toBe(keyOf(root))
+  })
+})
+
+describe('inkOn', () => {
+  it('picks black on light colours and white on dark ones', () => {
+    expect(inkOn('#8a919c')).toBe('#000')
+    expect(inkOn('hsl(60 62% 60%)')).toBe('#000')
+    expect(inkOn('hsl(240 62% 48%)')).toBe('#fff')
   })
 })
