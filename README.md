@@ -80,7 +80,7 @@ The app ships precomputed Optimal Trees for well-known repositories in Python, T
 
    Add `--exclude GLOB` (repeatable) to leave out vendored code the Parser misses. `--help` lists the options.
 
-3. **Upload the Graph File**: drop it anywhere on the [demo page](https://realjohndoe.github.io/structra/), or pick "Your own Graph File…" in the repo menu. It stays in your browser.
+3. **Upload the Graph File**: drop it anywhere on the [demo page](https://realjohndoe.github.io/structra/), or choose it with the "Open your own repo" button ("Open yours" on phones). It stays in your browser.
 
 ## License
 

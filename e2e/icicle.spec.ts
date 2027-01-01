@@ -19,7 +19,7 @@ test('the repo menu lists the Example Repos as owner/name, in Example Repo List 
   const options = page.getByRole('combobox', { name: 'Example Repo' }).getByRole('option')
   // Hand-written, so an empty or misparsed list still fails: the full check below derives from repos.toml.
   await expect(options.first()).toHaveText('pallets/flask')
-  await expect(options).toHaveText([...exampleRepoTitles, 'Your own Graph File…'])
+  await expect(options).toHaveText(exampleRepoTitles)
 })
 
 test('dragging the λ slider changes the summary', async ({ page }) => {

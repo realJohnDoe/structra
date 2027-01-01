@@ -21,6 +21,7 @@ import {
   type TreeNode,
 } from './app/icicle.ts'
 import { Icicle, IN_COLOUR, OUT_COLOUR } from './app/Icicle.tsx'
+import { OwnRepo } from './app/OwnRepo.tsx'
 import { adjacency } from './core/adjacency.ts'
 import { summarize } from './app/summary.ts'
 import { lambdaOf, readViewState, viewStateSearch } from './app/url.ts'
@@ -28,8 +29,7 @@ import { STEPS } from './core/artifact.ts'
 import { createGroupStats } from './core/groupStats.ts'
 import { isGroup, type OptimalGroup } from './core/tree.ts'
 
-/** The repo menu's values for "Your own Graph File…" and for the uploaded one once shown. */
-const UPLOAD = ':upload'
+/** The repo menu's value for the uploaded Graph File once shown. */
 const UPLOADED = ':uploaded'
 
 /** Resolves after the browser has painted, so a loading state shows before a long synchronous build. */
@@ -229,8 +229,7 @@ export default function App() {
           <select
             value={repoName ?? UPLOADED}
             onChange={(e) => {
-              if (e.target.value === UPLOAD) fileInput.current?.click()
-              else if (e.target.value !== UPLOADED) chooseExample(e.target.value)
+              if (e.target.value !== UPLOADED) chooseExample(e.target.value)
             }}
           >
             {exampleRepos.map((name) => (
@@ -238,11 +237,10 @@ export default function App() {
                 {exampleRepoTitle(name)}
               </option>
             ))}
-            <hr />
             {repoName === null && repo && <option value={UPLOADED}>{repo.name} (your file)</option>}
-            <option value={UPLOAD}>Your own Graph File…</option>
           </select>
         </label>
+        <OwnRepo onChoose={() => fileInput.current?.click()} />
         <input
           ref={fileInput}
           type="file"
@@ -272,7 +270,7 @@ export default function App() {
             ))}
             {uploadError.details.length > 5 && <li>and {uploadError.details.length - 5} more</li>}
           </ul>
-          <button type="button" onClick={() => setUploadError(null)}>
+          <button type="button" className="control" onClick={() => setUploadError(null)}>
             Dismiss
           </button>
         </div>
