@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { exampleRepos, exampleRepoTitle, loadExampleRepo, type LoadedRepo } from './app/examples.ts'
 import { folderCounts } from './app/folders.ts'
 import { Details } from './app/Details.tsx'
@@ -223,7 +223,8 @@ export default function App() {
           <img src={`${import.meta.env.BASE_URL}logo.png`} alt="" />
           Structra
         </span>
-        <label>
+        <p className="tagline">See which files of a repository belong together, by their imports.</p>
+        <label className="repo-menu">
           <span className="visually-hidden">Example Repo</span>
           <select
             value={repoName ?? UPLOADED}
@@ -324,9 +325,12 @@ export default function App() {
         </p>
       </main>
       <footer className="balance">
-        <label className="balance-label" htmlFor="lambda">
-          Balance λ <output>{lambdaOf(step)}</output>
-        </label>
+        <div className="balance-head">
+          <label htmlFor="lambda">
+            Balance λ <output>{lambdaOf(step)}</output>
+          </label>
+          <output data-testid="summary">{tree && summarize(tree)}</output>
+        </div>
         <div className="balance-track">
           <span>flat</span>
           <input
@@ -337,11 +341,11 @@ export default function App() {
             max={1}
             step={1 / (STEPS - 1)}
             value={lambdaOf(step)}
+            style={{ '--fill': `${Number(lambdaOf(step)) * 100}%` } as CSSProperties}
             onChange={(e) => setStep(Math.round(Number(e.target.value) * (STEPS - 1)))}
           />
           <span>deep</span>
         </div>
-        <output data-testid="summary">{tree && summarize(tree)}</output>
       </footer>
     </div>
   )

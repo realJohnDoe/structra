@@ -2,6 +2,7 @@ import { useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from '
 import type { OptimalGroup } from '../core/tree.ts'
 import {
   colourOf,
+  inkOn,
   isDisplayOnly,
   labelOf,
   layoutView,
@@ -76,7 +77,10 @@ function Lines({ blocks, adj, selection, width }: { blocks: Block[]; adj: Adjace
 }
 
 /** Block colours as CSS custom properties: solid for groups and files, outlined in the owner's colour for display-only blocks. */
-const colourStyle = (item: Item, colours: Map<string, string>): CSSProperties => ({ '--c': colourOf(item, colours) }) as CSSProperties
+const colourStyle = (item: Item, colours: Map<string, string>): CSSProperties => {
+  const colour = colourOf(item, colours)
+  return { '--c': colour, '--ink': inkOn(colour) } as CSSProperties
+}
 
 const kindClass = (item: Item) => `block ${item.kind} ${isDisplayOnly(item) ? 'outlined' : 'solid'}`
 
